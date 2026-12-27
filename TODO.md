@@ -1,0 +1,7 @@
+# Website checklist
+
+- [x] Show actual Mac screenshots and an on-demand, captioned product tour.
+- [x] Make previews and full-size images available from a keyboard and on narrow screens.
+- [x] Provide subscription information, compatibility, support and privacy links.
+- [x] Check gallery, playback, keyboard, responsive and fallback behaviour with Chrome and WebKit.
+- [ ] Link to the public Mac App Store product page once the listing is live and verified.
