@@ -23,8 +23,8 @@ async function site_assets(page) {
     return sizes;
   }, files.map(absolute));
   const icon = sizes.pop();
-  assert.deepEqual(sizes, [...views.flatMap(v => [
-    v === 'details' ? [1920,1200] : [2560,1600], [960,600], [1280,800]
+  assert.deepEqual(sizes, [...views.flatMap(() => [
+    [2560,1600], [960,600], [1280,800]
   ]), [1440,900]]);
   assert.ok(icon[0] > 0 && icon[0] === icon[1]);
 }
