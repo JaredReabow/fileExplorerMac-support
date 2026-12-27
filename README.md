@@ -17,4 +17,4 @@ node _checks/site.cjs https://jaredreabow.github.io/fileExplorerMac-support/
 
 Set `CHECK_AXE=1` with `axe-core` installed to run automated accessibility checks as well. The checks run in isolated browser contexts. They never post a support request or change a subscription.
 
-Each run verifies the responsive layouts, screenshots and their descriptions, keyboard controls, full-size links, video playback, seeking, timed captions, support answers, privacy navigation and media fallbacks. Also review the images and the complete video visually when replacing media.
+Each run verifies the responsive layouts, image requests at three screen densities, screenshots and their descriptions, keyboard controls, full-size links, video playback, seeking, timed captions, support answers, privacy navigation and media fallbacks. Also review the images and the complete video visually when replacing media.

@@ -35,7 +35,13 @@
     const link = links[index];
     const candidate = new Image();
     candidate.sizes = image.sizes;
-    candidate.srcset = link.href.replace(/\.webp$/, '-small.webp') + ' 960w, ' + link.href + ' ' + (link.dataset.width || 2560) + 'w';
+    // Match the initial image candidates while leaving the full-size link intact.
+    const stem = link.href.slice(0, -'.webp'.length);
+    candidate.srcset = [
+      stem + '-small.webp 960w',
+      stem + '-medium.webp 1280w',
+      link.href + ' ' + (link.dataset.width || 2560) + 'w'
+    ].join(', ');
     candidate.src = link.href;
     frame.setAttribute('aria-busy', 'true');
     try {

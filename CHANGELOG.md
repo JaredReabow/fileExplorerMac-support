@@ -6,3 +6,7 @@
 - Switch between Icons, Details, Search and Documents, or enlarge an image and browse with arrow keys.
 - Check Mac compatibility and annual pricing. Find answers about folders, view modes, subscriptions and getting help.
 - Follow the same support and privacy links from the app or the Mac App Store.
+
+## 28 December 2026
+
+- The gallery loads lighter images on standard desktop displays. Enlarge any view for the original resolution.

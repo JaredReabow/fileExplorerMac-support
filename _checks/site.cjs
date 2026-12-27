@@ -9,7 +9,7 @@ const absolute = file => new URL(file, base).href;
 
 /** Verify all public media independently, including images not selected by this viewport. */
 async function site_assets(page) {
-  const files = [...views.flatMap(v => ['media/' + v + '.webp', 'media/' + v + '-small.webp']),
+  const files = [...views.flatMap(v => ['media/' + v + '.webp', 'media/' + v + '-small.webp', 'media/' + v + '-medium.webp']),
     'media/prints.jpg', 'assets/app-icon.png'];
   const sizes = await page.evaluate(async urls => {
     // Decode one full-resolution image at a time, just as the gallery does.
@@ -22,9 +22,11 @@ async function site_assets(page) {
     }
     return sizes;
   }, files.map(absolute));
-  assert.deepEqual(sizes.slice(0, 9), [[2560,1600],[960,600],[1920,1200],[960,600],
-    [2560,1600],[960,600],[2560,1600],[960,600],[1440,900]]);
-  assert.ok(sizes[9][0] > 0 && sizes[9][0] === sizes[9][1]);
+  const icon = sizes.pop();
+  assert.deepEqual(sizes, [...views.flatMap(v => [
+    v === 'details' ? [1920,1200] : [2560,1600], [960,600], [1280,800]
+  ]), [1440,900]]);
+  assert.ok(icon[0] > 0 && icon[0] === icon[1]);
 }
 
 /** Check responsive layout and accessibility with the page and each dialog open. */
@@ -45,6 +47,33 @@ async function site_layout(page, widths) {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }
     })).violations.map(v => [v.id, v.nodes.map(n => [n.target, n.failureSummary])]));
     assert.deepEqual(violations, []);
+  }
+}
+
+/** Use fresh contexts so a previously enlarged image cannot mask an oversized request. */
+async function site_resolutions(browser) {
+  for (const [width, scale, suffix] of [[390, 2, '-small'], [1440, 1, '-medium'], [1440, 2, '']]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 900 }, deviceScaleFactor: scale, reducedMotion: 'reduce'
+    });
+    try {
+      const images = [];
+      page.on('request', r => { if (r.url().endsWith('.webp')) images.push(r.url()); });
+      await page.goto(base.href);
+      for (const [i, name] of views.entries()) {
+        if (i) await page.locator('.views a').nth(i).click();
+        await page.waitForFunction(() => !document.querySelector('#screen-link').hasAttribute('aria-busy'));
+        const image = await page.locator('#screen').evaluate(async img => {
+          await img.decode();
+          return img.currentSrc;
+        });
+        assert.equal(image, absolute('media/' + name + suffix + '.webp'));
+        assert.equal(await page.locator('#screen-link').evaluate(a => a.href), absolute('media/' + name + '.webp'));
+      }
+      assert.deepEqual([...new Set(images)], views.map(name => absolute('media/' + name + suffix + '.webp')));
+    } finally {
+      await page.close();
+    }
   }
 }
 
@@ -116,7 +145,7 @@ async function site_movie(page) {
 async function site_fallbacks(browser) {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.setDefaultTimeout(10000);
-  await page.route(/\/media\/(?:details(-small)?\.webp|fileexplorermac-tour\.mp4)$/, r => r.abort());
+  await page.route(/\/media\/(?:details(-(small|medium))?\.webp|fileexplorermac-tour\.mp4)$/, r => r.abort());
   await page.goto(base.href);
   await page.locator('[data-title="Details"]').click();
   await page.waitForSelector('#description:text("retry")');
@@ -172,6 +201,8 @@ async function site_test(engine, options) {
     await page.waitForURL(absolute('#support'));
     assert.deepEqual(errors, []);
     await page.close();
+    await site_resolutions(browser);
+    console.log(engine.name(), 'responsive media requests passed');
     await site_fallbacks(browser);
     console.log(engine.name(), 'privacy and fallbacks passed');
   } finally {
