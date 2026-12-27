@@ -101,7 +101,7 @@ kbd { font: inherit; font-size: .82em; color: white; padding: .12em .42em; borde
 .price-value { display: grid; justify-items: center; text-align: center; border-left: 1px solid #3d5770; padding: 1.25rem 0 1.25rem 9% }
 .price-value p:not(.kicker) { margin: 0 }
 .price-value strong { color: var(--gold); font-size: clamp(4rem,5.6vw,5.4rem); letter-spacing: -.075em; line-height: 1.2; font-weight: 650 }
-.price-value span { font-size: .98rem; margin-top: 12px; font-weight: 600 }
+.price-value .button { font-size: .98rem; margin-top: 18px; padding-inline: 20px; text-align: center; justify-content: center }
 .support { display: grid; grid-template-columns: 2fr 3fr; gap: 8% }
 .support p:not(.kicker) { max-width: 22em }
 .outline { margin-top: 25px; color: var(--ink); border: 1px solid #50677e }
@@ -183,7 +183,7 @@ video { background: #06090e }
   .price, .support { grid-template-columns: 1fr; gap: 28px }
   .price { padding: 30px 25px; border-radius: 18px }
   .price-value { border-left: 0; border-top: 1px solid #3d5770; padding: 18px 0 0; justify-items: start; text-align: left }
-  .price-value span { margin-top: 5px }
+  .price-value .button { margin-top: 12px }
   summary { font-size: 1.035rem }
   .foot { gap: 12px 20px; font-size: .865rem }
   .foot .brand, .foot > span { width: 100% }

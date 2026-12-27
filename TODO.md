@@ -6,3 +6,4 @@
 - [x] Check gallery, playback, keyboard, responsive and fallback behaviour with Chrome and WebKit.
 - [ ] Link to the public Mac App Store product page once the listing is live and verified.
 - [x] Verify the actual images requested on compact, standard and high-density displays in Chrome and WebKit.
+- [x] Test the product link and subscription terms on a branch while keeping the current public availability message on main.

@@ -179,6 +179,15 @@ async function site_test(engine, options) {
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
     await site_layout(page, [[320,568],[375,667],[390,844],[740,720],[768,1024],[1280,720],[1440,960]]);
     await site_assets(page);
+    // The product link must go to the matching Mac listing. Keep automated
+    // playback and layout checks independent of the visitor's storefront.
+    await page.locator('.hero-actions a[href="#pricing"]').click();
+    assert.equal(new URL(page.url()).hash, '#pricing');
+    const listing = page.getByRole('link', { name: 'View on the Mac App Store' });
+    assert.equal(await listing.getAttribute('href'), 'https://apps.apple.com/app/id6768030262');
+    assert.equal(await page.locator('.price-value strong').innerText(), 'A$5');
+    assert.match(await page.locator('.price-terms').innerText(), /annual subscription is required/i);
+    assert.equal(await listing.count(), 1);
     for (const id of ['screenshots','features','pricing','support']) {
       await page.locator('nav a[href="#' + id + '"]').click();
       assert.equal(new URL(page.url()).hash, '#' + id);

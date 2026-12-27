@@ -10,3 +10,7 @@
 ## 28 December 2026
 
 - The gallery loads lighter images on standard desktop displays. Enlarge any view for the original resolution.
+
+## Prepared for Mac App Store availability
+
+- Get the app takes you to the annual price and compatibility details. The Store button opens the fileExplorerMac product page.
