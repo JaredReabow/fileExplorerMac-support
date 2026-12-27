@@ -4,7 +4,7 @@
 
 This repository contains the Mac product, support and privacy pages. GitHub Pages serves the root of `main`. Keep both `index.html` and `privacy.html` available at their current addresses. The pages use system fonts and local media, with no analytics or external scripts.
 
-The 18-second silent tour and four views use a development build from version 1.0 build 165 source on an M2 MacBook Air. The capture uses sample project files and original artwork. The video shortens pauses and adds focus highlights. The gallery includes a still from the recording. Visitors can turn on English captions, open full-resolution images and follow the media links with JavaScript disabled.
+The 18-second silent tour and four views use a development build from version 1.0.1 build 201 source on an M2 MacBook Air. The capture uses sample project files and original artwork. The video shortens pauses and adds focus highlights. Each gallery view comes from a separate 2,560 × 1,600 window capture. The Icons view shows the light appearance. Details, Search and Documents show the dark appearance. Visitors can turn on English captions, open full-resolution images and follow the media links with JavaScript disabled.
 
 ## Check the site
 

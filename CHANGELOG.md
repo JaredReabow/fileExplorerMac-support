@@ -10,6 +10,7 @@
 ## 28 December 2026
 
 - The gallery loads lighter images on standard desktop displays. Enlarge any view for the original resolution.
+- 28 December 2026 · See the Mac sidebar and the updated icon grid in a new tour. Compare the light and dark appearances and enlarge all four screenshots to 2,560 × 1,600.
 
 ## Prepared for Mac App Store availability
 

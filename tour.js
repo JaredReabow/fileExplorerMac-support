@@ -40,7 +40,7 @@
     candidate.srcset = [
       stem + '-small.webp 960w',
       stem + '-medium.webp 1280w',
-      link.href + ' ' + (link.dataset.width || 2560) + 'w'
+      link.href + ' 2560w'
     ].join(', ');
     candidate.src = link.href;
     frame.setAttribute('aria-busy', 'true');
