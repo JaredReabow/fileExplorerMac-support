@@ -8,3 +8,4 @@
 - [x] Verify the actual images requested on compact, standard and high-density displays in Chrome and WebKit.
 - [x] Refresh the M2 window captures and tour with the Mac sidebar, check captions against the cuts and verify full resolution for all four views.
 - [x] Check the gallery after a failed full-size image request and recovery, including the link, selection and caption.
+- [x] Explain the Mac editions’ file permissions, subscription checks, optional sharing, Direct licence data and website hosting. Cover the privacy page in the browser checks.
