@@ -238,10 +238,27 @@ async function site_test(engine, options) {
     console.log(engine.name(), 'gallery passed');
     await site_movie(page);
     console.log(engine.name(), 'playback, captions and seeking passed');
+    const requestsBeforePrivacy = requests.length;
     await page.locator('footer a[href="privacy.html"]').click();
     await page.waitForURL(absolute('privacy.html'));
-    assert.equal(await page.locator('main h2').count(), 7);
+    for (const heading of ['Files and folders', 'Mac App Store subscriptions',
+      'Optional sharing on this Mac', 'Direct licence keys', 'Website and support', 'Contact']) {
+      assert.equal(await page.getByRole('heading', { name: heading, exact: true }).isVisible(), true,
+        'Missing privacy heading: ' + heading);
+    }
+    const privacyText = await page.locator('#main').innerText();
+    for (const phrase of ['Restore Purchases', 'Stop Using Mac App Store Subscription',
+      'Deactivate This Mac', 'installation ID']) {
+      assert.ok(privacyText.includes(phrase), 'Missing privacy disclosure: ' + phrase);
+    }
+    for (const url of ['https://www.apple.com/legal/privacy/data/en/app-store/',
+      'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages']) {
+      assert.equal(await page.locator('a[href="' + url + '"]').count(), 1, 'Missing or duplicate link: ' + url);
+    }
     await site_layout(page, [[320,568],[1440,960]]);
+    assert.deepEqual(requests.slice(requestsBeforePrivacy)
+      .filter(u => /^https?:/.test(u) && !u.startsWith(base.href)), [],
+      'Privacy page requested a third-party resource');
     await page.locator('nav a[href="./#support"]').click();
     await page.waitForURL(absolute('#support'));
     assert.deepEqual(errors, []);

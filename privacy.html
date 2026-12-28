@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>fileExplorerMac Privacy Policy</title>
   <meta name="theme-color" content="#07121f">
-  <meta name="description" content="How fileExplorerMac handles your files, folder access, preferences and support requests on macOS.">
+  <meta name="description" content="How fileExplorerMac handles your files, folder access, preferences, subscriptions and licensing on macOS.">
   <link rel="canonical" href="https://jaredreabow.github.io/fileExplorerMac-support/privacy.html">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="stylesheet" href="site.css">
@@ -23,24 +23,35 @@
   </header>
   <main class="wrap policy" id="main">
     <h1>Privacy Policy</h1>
-    <p class="lede">fileExplorerMac is a local macOS file browser.</p>
-    <p class="updated">Last updated: 27 October 2026</p>
+    <p class="lede">Your files, previews and searches are processed on your Mac.</p>
+    <p class="updated">Updated 28 December 2026</p>
 
     <section>
-      <h2>Information we collect</h2>
-      <p>fileExplorerMac does not require an account and does not include analytics, advertising SDKs, tracking pixels, telemetry, or third-party crash reporting.</p>
-      <p>We do not collect, sell, rent, or share personal information through the app.</p>
+      <h2>How the app works</h2>
+      <p>You don’t need a separate fileExplorerMac account. The app has no advertising, tracking pixels, analytics services or third-party crash reporting. We do not sell or rent personal information.</p>
 
       <h2>Files and folders</h2>
-      <p>Files, folder names, paths, previews, search results, and metadata are processed on your Mac to display and operate on the locations you choose. The developer does not receive that app data. Access outside the app container is limited by macOS App Sandbox permissions and by folders or locations you explicitly choose.</p>
+      <p>Files, folder names, paths, previews, search results, and metadata are processed on your Mac to display and operate on the locations you choose. The developer does not receive that app data. In the Mac App Store edition, access outside the app container is limited by macOS App Sandbox permissions and by folders or locations you explicitly choose. The Direct edition uses your Mac user account’s file access and macOS privacy permissions.</p>
+      <p>If you enable File Picker Detection, macOS Accessibility lets the app inspect window titles and controls in the active app to recognise Open and Save dialogs. This happens on your Mac. You can review Accessibility and Full Disk Access in System Settings → Privacy &amp; Security.</p>
       <p>If you browse or act on a network or cloud-backed location, your Mac or its sync client may exchange files and metadata with that provider so the requested view or file operation can complete. The provider handles that exchange under its own terms and privacy policy. The developer does not receive a copy of that provider exchange.</p>
 
       <h2>Saved settings and access choices</h2>
-      <p>Preferences and security-scoped bookmarks are stored locally in the app’s container on your Mac. They are used to remember choices such as your last folder, view settings, and folders you asked the app to reopen. The app reads a saved grant only when needed to open a remembered location. Closing the app ends its active access; it does not delete the saved grant.</p>
-      <p>Saved preferences remain until you change them in the app or remove the app’s container data. Saved bookmarks remain until the container data is removed or a bookmark becomes unusable and the app drops it; this build does not provide a separate control for removing an individual saved bookmark. Removing the app from Applications alone does not necessarily remove that container data. To delete saved grants and settings, remove the app’s container through your macOS data-management controls or an equivalent local cleanup tool. After the container data is removed, the app cannot reuse those saved grants; macOS will require you to choose the location again.</p>
+      <p>Your Mac remembers preferences such as your last folder and view settings. The Mac App Store edition stores them in its app container, along with permissions for folders you choose. macOS calls these saved permissions security-scoped bookmarks. Closing the app ends active access and keeps the bookmarks for next time.</p>
+      <p>You can change preferences in the app. A bookmark stays saved until it becomes unusable and the app drops it, or you clear the app’s container data. There is no individual bookmark removal control. Removing the app from Applications can leave its data in place.</p>
+      <p>Clearing the Mac App Store edition’s container through macOS data management removes all its saved folder permissions and preferences together. You’ll need to choose those folders again.</p>
 
-      <h2>Support requests</h2>
-      <p>Support is provided through the public <a href="https://github.com/JaredReabow/fileExplorerMac-support/issues">GitHub issue tracker</a>. Information you choose to post there is handled by GitHub under its terms and privacy policy. Do not post passwords, private file contents, or other sensitive information.</p>
+      <h2>Mac App Store subscriptions</h2>
+      <p>Apple handles the annual subscription and payment. The app checks your subscription through StoreKit. Apple provides the developer with subscription reports that include a subscriber ID, your subscription and your country or region. To recover a purchase, use Restore Purchases with the Apple Account you used to subscribe. See <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a> for details.</p>
+
+      <h2>Optional sharing on this Mac</h2>
+      <p>If you choose Use Mac App Store Subscription in a compatible copy of fileExplorerMac Direct, the two editions use a protected Keychain record on this Mac. It can include the signed transaction, renewal information and a device identifier. To remove that record, choose Direct Licence → Stop Using Mac App Store Subscription. Your Apple subscription continues.</p>
+
+      <h2>Direct licence keys</h2>
+      <p>When you activate Direct with a licence key, the app sends the key, product ID and a randomly generated installation ID to Reabow’s licensing service. Licence checks and deactivation also use an activation ID. The Mac stores licence credentials in Keychain. Choose Deactivate This Mac to release the activation. These requests exclude your file names, paths and contents.</p>
+
+      <h2>Website and support</h2>
+      <p>GitHub Pages hosts this site and records visitors’ IP addresses for security. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">how GitHub Pages handles visits</a>.</p>
+      <p>Support is provided through the public <a href="https://github.com/JaredReabow/fileExplorerMac-support/issues">GitHub issue tracker</a>. Information you choose to post there is handled by GitHub under its terms and privacy policy. Keep licence keys, passwords, file paths and private file contents out of public issues and screenshots.</p>
 
       <h2>Children</h2>
       <p>The app is a general-purpose file browser and is not directed to children. We do not knowingly collect personal information from anyone through the app.</p>
