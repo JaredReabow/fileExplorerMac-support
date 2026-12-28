@@ -176,6 +176,19 @@ async function site_fallbacks(browser) {
   await page.locator('[data-play]').click();
   await page.waitForSelector('#failure');
   assert.equal(await page.locator('#failure a').evaluate(a => a.href), absolute(movie));
+  await page.unroute(/\/media\/fileexplorermac-tour\.mp4$/);
+  await page.locator('#close').click();
+  await page.waitForSelector('#viewer', { state: 'hidden' });
+  await page.locator('[data-play]').click();
+  await page.waitForFunction(() => {
+    const video = document.querySelector('#player video');
+    return !video.paused && video.readyState >= 2 && video.currentTime > 0;
+  });
+  assert.equal(await page.locator('#failure').isHidden(), true);
+  assert.equal(await page.locator('#player video').evaluate(video => video.currentSrc), absolute(movie));
+  await page.locator('#close').click();
+  await page.waitForFunction(() => !document.querySelector('#viewer').open &&
+    document.querySelector('#player video').paused);
   await page.close();
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(base.href);
