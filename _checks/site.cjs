@@ -145,11 +145,34 @@ async function site_movie(page) {
 async function site_fallbacks(browser) {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.setDefaultTimeout(10000);
-  await page.route(/\/media\/(?:details(-(small|medium))?\.webp|fileexplorermac-tour\.mp4)$/, r => r.abort());
+  const blockedWebp = /\/media\/details(-(small|medium))?\.webp$/;
+  await page.route(blockedWebp, r => r.abort());
+  await page.route(/\/media\/fileexplorermac-tour\.mp4$/, r => r.abort());
   await page.goto(base.href);
   await page.locator('[data-title="Details"]').click();
   await page.waitForSelector('#description:text("retry")');
   assert.equal(await page.locator('#screen-link').getAttribute('href'), 'media/prints.webp');
+  await page.locator('#screen-link').click();
+  await page.waitForSelector('#viewer[open] #photos img');
+  await page.locator('#next').click();
+  await page.waitForFunction(() => document.querySelector('#viewer-title').textContent === 'Details' &&
+    !document.querySelector('#photos').hasAttribute('aria-busy'));
+  assert.equal(await page.locator('#failure').isVisible(), true);
+  assert.equal(await page.locator('#failure a').evaluate(a => a.href), absolute('media/details.webp'));
+  await page.unroute(blockedWebp);
+  await page.locator('#next').click();
+  await page.waitForFunction(() => document.querySelector('#viewer-title').textContent === 'Search');
+  await page.locator('#previous').click();
+  await page.waitForFunction(() => document.querySelector('#viewer-title').textContent === 'Details' &&
+    !document.querySelector('#photos').hasAttribute('aria-busy') &&
+    document.querySelector('#photos img').complete && document.querySelector('#photos img').naturalWidth > 0);
+  assert.equal(await page.locator('#original').evaluate(a => a.href), absolute('media/details.webp'));
+  assert.equal(await page.locator('#failure').isHidden(), true);
+  await page.locator('#close').click();
+  await page.waitForFunction(() => document.querySelector('#screen-link').href === new URL('media/details.webp', location.href).href &&
+    !document.querySelector('#screen-link').hasAttribute('aria-busy'));
+  assert.equal(await page.locator('[data-title="Details"]').getAttribute('aria-current'), 'true');
+  assert.equal(await page.locator('#description').innerText(), await page.locator('[data-title="Details"]').getAttribute('data-caption'));
   await page.locator('[data-play]').click();
   await page.waitForSelector('#failure');
   assert.equal(await page.locator('#failure a').evaluate(a => a.href), absolute(movie));
