@@ -214,6 +214,17 @@ async function site_test(engine, options) {
     assert.deepEqual(requests.filter(u => /^https?:/.test(u) && !u.startsWith(base.href)), []);
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
     await site_layout(page, [[320,568],[375,667],[390,844],[740,720],[768,1024],[1280,720],[1440,960]]);
+    const direct = page.locator('#direct');
+    assert.match(await direct.locator('.kicker').textContent(), /Direct.*In development/);
+    assert.equal(await direct.locator('a, button').count(), 0, 'Preview never sends customers to a closed sale');
+    assert.equal(await direct.locator('.key-art span').count(), 4);
+    const about = direct.locator('summary');
+    await about.focus();
+    await page.keyboard.press('Enter');
+    assert.ok(await direct.locator('details').evaluate(el => el.open));
+    assert.match(await direct.innerText(), /Open & Save assistant/);
+    await page.keyboard.press('Enter');
+    assert.ok(!await direct.locator('details').evaluate(el => el.open));
     await site_assets(page);
     for (const id of ['screenshots','features','pricing','support']) {
       await page.locator('nav a[href="#' + id + '"]').click();

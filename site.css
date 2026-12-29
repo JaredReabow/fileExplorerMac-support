@@ -102,6 +102,42 @@ kbd { font: inherit; font-size: .82em; color: white; padding: .12em .42em; borde
 .price-value p:not(.kicker) { margin: 0 }
 .price-value strong { color: var(--gold); font-size: clamp(4rem,5.6vw,5.4rem); letter-spacing: -.075em; line-height: 1.2; font-weight: 650 }
 .price-value span { font-size: .98rem; margin-top: 12px; font-weight: 600 }
+.direct {
+  display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: center;
+  gap: clamp(24px,5vw,72px); padding-block: clamp(65px,7vw,96px); border-bottom: 1px solid var(--rule);
+}
+.direct h2 { font-size: clamp(2.1rem,3.55vw,3.35rem); max-width: 16ch; text-wrap: balance }
+.direct h2 em { display: block }
+.direct-copy, .direct details p { line-height: 1.63; color: var(--soft); max-width: 53ch }
+.direct-copy { font-size: 1.075rem; margin: 19px 0 16px }
+.direct details p { margin: 0 0 1rem }
+.direct details p:last-child { font-size: .94rem; color: var(--gold) }
+.key-art {
+  display: flex; align-items: center; justify-content: center; gap: .48em;
+  padding: 2.8em 0; font-size: clamp(12px,1.47vw,19px); user-select: none;
+  background: radial-gradient(ellipse closest-side, #22558a70, transparent);
+}
+.key-art span {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;
+  width: 6.6em; height: 6.8em; padding: .62em .72em; border-radius: .95em;
+  border: 1px solid #57769b; box-shadow: 0 .27em #1e344b, 0 .35em #415c77, 0 .7em 1.3em #0209139c;
+  color: #d5e8fc; font-size: .76em; font-weight: 550; line-height: 1.1;
+  background: linear-gradient(150deg, #344d6c, #17293e);
+}
+.key-art b { font-size: 2.35em; font-weight: 500; color: var(--blue) }
+.key-art span:nth-child(3) { width: 8.6em }
+.key-art .letter {
+  width: 2.96em; height: 3.06em; border-radius: .43em; justify-content: center; align-items: center;
+  font-size: 1.69em; font-weight: 600; color: #372307; border-color: #ffe5a6;
+  background: linear-gradient(155deg, #ffdf9b, #f2b453);
+  box-shadow: 0 .12em #925b1c, 0 .16em #d39344, 0 .32em .54em #03091488;
+}
+@media (max-width: 840px) {
+  .direct { grid-template-columns: 1fr; gap: 0 }
+  .direct > div:first-child { display: contents }
+  .direct .key-art { grid-row: 4; padding: 1.35em 0 2.15em; font-size: clamp(10px,3.4vw,18px) }
+  .direct h2, .direct-copy, .direct details { max-width: 100% }
+}
 .support { display: grid; grid-template-columns: 2fr 3fr; gap: 8% }
 .support p:not(.kicker) { max-width: 22em }
 .outline { margin-top: 25px; color: var(--ink); border: 1px solid #50677e }
