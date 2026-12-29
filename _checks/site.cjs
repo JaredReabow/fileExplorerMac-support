@@ -198,6 +198,39 @@ async function site_fallbacks(browser) {
   await plain.close();
 }
 
+/** Check planned availability and each disclosure with the keyboard, including narrow screens. */
+async function site_guide(page) {
+  const guide = page.locator('#getting-started');
+  assert.equal(await guide.getByRole('heading', { level: 2 }).isVisible(), true);
+  assert.match(await guide.locator('.kicker').textContent(), /In development/);
+  assert.match(await guide.innerText(), /both the Mac App Store and Direct editions.*Direct only/);
+  assert.equal(await guide.locator('a, button').count(), 0, 'Guide has no sales or download actions');
+  const tips = guide.locator('details');
+  const topics = [
+    ['Help → Show Setup Guide', 'three-step', 'optional permissions'],
+    ['Reset Approval', 'clears the existing approval'],
+    ['Help → Mac Checkup', 'thermal state', 'Low Power Mode', 'estimated free space', 'local storage', 'temporary 4 KB file', 'generated data',
+      'Preview the summary', 'Copy Support Summary', 'free space estimate stays out of the summary', 'Nothing is sent automatically'],
+    ['off by default', 'Settings → Launch & Finder → Finder Handoff', 'Control–Option–Command–E',
+      'Finder’s current folder', 'local folder', 'new standard Finder window gains focus', 'Finder stays available']
+  ];
+  assert.equal(await tips.count(), topics.length);
+  for (const [index, phrases] of topics.entries()) {
+    const tip = tips.nth(index);
+    assert.equal(await tip.evaluate(el => el.open), index === 0);
+    await tip.locator('summary').focus();
+    if (index === 0) {
+      await page.keyboard.press('Enter');
+      assert.equal(await tip.evaluate(el => el.open), false, 'Guide tip did not close from the keyboard');
+    }
+    await page.keyboard.press('Enter');
+    assert.equal(await tip.evaluate(el => el.open), true, 'Guide tip did not open from the keyboard');
+    const text = await tip.textContent();
+    for (const phrase of phrases) assert.ok(text.includes(phrase), 'Missing guide detail: ' + phrase);
+  }
+  await site_layout(page, [[320,568],[840,1024],[841,1024],[1440,960]]);
+}
+
 async function site_test(engine, options) {
   const browser = await engine.launch(options);
   try {
@@ -214,6 +247,8 @@ async function site_test(engine, options) {
     assert.deepEqual(requests.filter(u => /^https?:/.test(u) && !u.startsWith(base.href)), []);
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
     await site_layout(page, [[320,568],[375,667],[390,844],[740,720],[768,1024],[1280,720],[1440,960]]);
+
+    await site_guide(page);
     const direct = page.locator('#direct');
     assert.match(await direct.locator('.kicker').textContent(), /Direct.*In development/);
     assert.equal(await direct.locator('a, button').count(), 0, 'Preview never sends customers to a closed sale');
@@ -226,7 +261,7 @@ async function site_test(engine, options) {
     await page.keyboard.press('Enter');
     assert.ok(!await direct.locator('details').evaluate(el => el.open));
     await site_assets(page);
-    for (const id of ['screenshots','features','pricing','support']) {
+    for (const id of ['screenshots','features','pricing','getting-started','support']) {
       await page.locator('nav a[href="#' + id + '"]').click();
       assert.equal(new URL(page.url()).hash, '#' + id);
       assert.ok(await page.locator('#' + id).evaluate(e => e.getBoundingClientRect().top >= document.querySelector('header').offsetHeight - 1));
