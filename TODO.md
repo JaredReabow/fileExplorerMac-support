@@ -10,3 +10,5 @@
 - [x] Check the gallery after a failed full-size image request and recovery, including the link, selection and caption.
 - [x] Test the product link and subscription terms on a branch while keeping the current public availability message on main.
 - [x] Explain the Mac editions’ file permissions, subscription checks, optional sharing, Direct licence data and website hosting. Cover the privacy page in the browser checks.
+- [x] Show how the Direct edition fits into macOS and identify its availability separately from the Store edition.
+- [ ] Replace the Direct preview with a verified download and purchase flow when licensing goes live.
