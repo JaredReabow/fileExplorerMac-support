@@ -41,7 +41,7 @@
             <svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1.45 1.45 0 0 1 2.15-1.25l10 6a1.45 1.45 0 0 1 0 2.5l-10 6A1.45 1.45 0 0 1 4 15Z"/></svg>
             Watch the tour <span class="duration">0:18</span>
           </a>
-          <a class="explore" href="#screenshots">Explore views <span aria-hidden="true">↓</span></a>
+          <a class="explore" href="#direct">Get Direct <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -94,41 +94,48 @@
       </div>
     </section>
 
-    <section id="pricing" class="wrap price" aria-labelledby="price-heading">
-      <div>
-        <p class="kicker">Mac App Store</p>
-        <h2 id="price-heading">One year of fileExplorerMac</h2>
-        <p>For Apple silicon and Intel Macs running macOS 26 or later.</p>
-        <p class="price-terms">An annual subscription is required. It renews automatically until cancelled in your Apple Account. The App Store shows your local price before purchase. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></p>
-      </div>
-      <div class="price-value">
-        <p><strong>A$5</strong> / year</p>
-        <span>Coming to the Mac App Store</span>
-      </div>
-    </section>
+    <div id="pricing">
+      <section id="direct" class="wrap direct" aria-labelledby="direct-heading">
+        <div>
+          <p class="kicker">fileExplorerMac Direct</p>
+          <h2 id="direct-heading">Your folders, <em>one shortcut away.</em></h2>
+          <p class="direct-copy">Keep a folder icon in the Mac menu bar. Jump to Downloads from the Dock, or bring your browser back with Control–Option–Command–E.</p>
+          <div class="direct-actions">
+            <a class="button gold" href="https://licenses.reabow.co/fileexplorermac/">Buy Direct <span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="https://github.com/JaredReabow/fileExplorerMac-support/releases/download/direct-1.0.3-218/fileExplorerMac-Direct-1.0.3-218.dmg">Download Direct <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="direct-terms"><strong>A$5/year</strong> for one Mac with automatic annual renewal. Stripe confirms the final currency and amount at checkout. Your licence is sent by email.</p>
+          <p class="direct-requirement">macOS 26+ · Intel and Apple silicon.</p>
+          <details>
+            <summary>What else can I do with Direct?</summary>
+            <p>Choose fileExplorerMac as the default for supported folder opens. You can switch back to Finder from Settings at any time.</p>
+            <p>With the optional Open &amp; Save assistant, drag a folder into a compatible Mac dialog to jump there. Drag selected files into an Open dialog, check your choices and click Open.</p>
+          </details>
+        </div>
+        <div class="key-art" aria-hidden="true">
+          <span><b>⌃</b>control</span><span><b>⌥</b>option</span><span><b>⌘</b>command</span><span class="letter">E</span>
+        </div>
+      </section>
 
-    <section id="direct" class="wrap direct" aria-labelledby="direct-heading">
-      <div>
-        <p class="kicker">fileExplorerMac Direct · In development</p>
-        <h2 id="direct-heading">Your folders, <em>one shortcut away.</em></h2>
-        <p class="direct-copy">Keep a folder icon in the Mac menu bar. Jump to Downloads from the Dock, or bring your browser back with Control–Option–Command–E.</p>
-        <details>
-          <summary>What else can I do with Direct?</summary>
-          <p>Choose fileExplorerMac as the default for supported folder opens. You can switch back to Finder from Settings at any time.</p>
-          <p>With the optional Open &amp; Save assistant, drag a folder into a compatible Mac dialog to jump there. Drag selected files into an Open dialog, check your choices and click Open.</p>
-          <p>Direct is a separate macOS edition. Its download and purchase options are coming later.</p>
-        </details>
-      </div>
-      <div class="key-art" aria-hidden="true">
-        <span><b>⌃</b>control</span><span><b>⌥</b>option</span><span><b>⌘</b>command</span><span class="letter">E</span>
-      </div>
-    </section>
+      <section id="apple-pricing" class="wrap price" aria-labelledby="price-heading">
+        <div>
+          <p class="kicker">Mac App Store</p>
+          <h2 id="price-heading">One year of fileExplorerMac</h2>
+          <p>For Apple silicon and Intel Macs running macOS 26 or later.</p>
+          <p class="price-terms">An annual subscription is required. It renews automatically until cancelled in your Apple Account. The App Store shows your local price before purchase. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></p>
+        </div>
+        <div class="price-value">
+          <p><strong>A$5</strong> / year</p>
+          <span>Coming to the Mac App Store</span>
+        </div>
+      </section>
+    </div>
 
     <section class="wrap guide" id="getting-started" aria-labelledby="guide-heading">
       <div class="guide-intro">
-        <p class="kicker"><img src="assets/app-icon.png" alt="" width="52" height="52">macOS · In development</p>
+        <p class="kicker"><img src="assets/app-icon.png" alt="" width="52" height="52">macOS · Direct edition</p>
         <h2 id="guide-heading">Get started <em>in three steps.</em></h2>
-        <p>We’re bringing Setup Guide and Mac Checkup to both the Mac App Store and Direct editions. Finder Handoff is planned for Direct only.</p>
+        <p>Set up your shortcuts, check your Mac and bring folders over from Finder. The Mac App Store edition is coming later.</p>
       </div>
       <div class="guide-tips">
         <details open>
@@ -169,12 +176,21 @@
           <p>Choose it in the app’s folder picker to give fileExplorerMac access. If the folder moved, or a drive was disconnected, reconnect the drive and select the folder at its current location.</p>
         </details>
         <details>
-          <summary>How do I manage my subscription?</summary>
+          <summary>How do I manage my Mac App Store subscription?</summary>
           <p>Visit <a href="https://apps.apple.com/account/subscriptions">Subscriptions in your Apple Account</a> to view your renewal date or cancel. To use an existing subscription, sign in to the Mac App Store with the account used for the purchase and choose Restore Purchases in fileExplorerMac.</p>
         </details>
         <details>
+          <summary>How do I install Direct and enter my licence key?</summary>
+          <p>Open the downloaded disk image and move fileExplorerMac Direct to Applications. Open the app, paste the complete licence key from your email, including the prefix and hyphens, then choose <strong>Activate This Mac</strong>.</p>
+          <p>Direct renews automatically each year. Apple subscriptions are managed separately in your Apple Account.</p>
+        </details>
+        <details>
+          <summary>How do I deactivate Direct on this Mac?</summary>
+          <p>Choose <strong>Settings → Direct Licence → Deactivate This Mac</strong> to free this Mac’s Direct licence. The Direct subscription continues. You can now activate another Mac using the same key.</p>
+        </details>
+        <details>
           <summary>What should I include in a support request?</summary>
-          <p>Try the latest available version first. Include your macOS and fileExplorerMac versions, what you did and what happened. GitHub issues are public. Remove private paths and file contents from screenshots, and keep passwords and payment details private.</p>
+          <p>Try the latest available version first. Include your macOS and fileExplorerMac versions, what you did and what happened. GitHub issues are public. Remove private paths and file contents from screenshots, and keep licence keys, passwords and payment details private.</p>
         </details>
       </div>
     </section>

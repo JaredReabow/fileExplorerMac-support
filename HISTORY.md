@@ -8,3 +8,6 @@
 - 28 December 2026 · Revised the Mac privacy page to cover Apple subscription reporting and restoration, optional local Keychain sharing, Direct activation and the files each edition can access. Added checks for the instructions, source links and privacy page network requests.
 
 - 29 December 2026 · Added a separate Direct preview and keyboard-accessible walkthrough. The existing Store price, gallery and video remain unchanged.
+
+- 1 January 2027 · Staged the Direct launch page separately from the Apple listing. The authenticated GitHub draft download for 1.0.3 (218) matched the notarised disk image. Publication still requires verified ordering and activation.
+- 1 January 2027 · Checked Direct pricing, installation, subscription help, privacy, layout, media, accessibility and keyboard controls in Chrome and WebKit. The staged links match the approved purchase path and draft installer. No checkout or download was initiated by the browser tests.

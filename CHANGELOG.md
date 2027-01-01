@@ -16,3 +16,7 @@
 ## 29 December 2026
 
 - Preview the Direct edition’s menu-bar shortcuts, folder handling and Open and Save assistant.
+
+## Direct launch preview · 1 January 2027
+
+- Find the one-Mac annual offer, installer, activation steps and instructions for moving a licence. The privacy page explains how checkout and licence delivery work.

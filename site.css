@@ -110,8 +110,14 @@ kbd { font: inherit; font-size: .82em; color: white; padding: .12em .42em; borde
 .direct h2 em { display: block }
 .direct-copy, .direct details p { line-height: 1.63; color: var(--soft); max-width: 53ch }
 .direct-copy { font-size: 1.075rem; margin: 19px 0 16px }
+.direct-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px }
+.direct-actions .outline { margin-top: 0 }
+.direct-terms { max-width: 52ch; color: var(--soft); line-height: 1.6 }
+.direct-terms strong { color: var(--gold); font-weight: 650 }
+.direct-requirement { margin-top: 8px; color: var(--soft); font-size: .93rem; line-height: 1.55 }
+.direct details { margin-top: 22px }
 .direct details p { margin: 0 0 1rem }
-.direct details p:last-child { font-size: .94rem; color: var(--gold) }
+.direct details p:last-child { margin-bottom: 0 }
 .key-art {
   display: flex; align-items: center; justify-content: center; gap: .48em;
   padding: 2.8em 0; font-size: clamp(12px,1.47vw,19px); user-select: none;
@@ -133,10 +139,9 @@ kbd { font: inherit; font-size: .82em; color: white; padding: .12em .42em; borde
   box-shadow: 0 .12em #925b1c, 0 .16em #d39344, 0 .32em .54em #03091488;
 }
 @media (max-width: 840px) {
-  .direct { grid-template-columns: 1fr; gap: 0 }
-  .direct > div:first-child { display: contents }
-  .direct .key-art { grid-row: 4; padding: 1.35em 0 2.15em; font-size: clamp(10px,3.4vw,18px) }
-  .direct h2, .direct-copy, .direct details { max-width: 100% }
+  .direct { grid-template-columns: 1fr; gap: 28px }
+  .direct .key-art { padding: 1.35em 0 2.15em; font-size: clamp(10px,3.4vw,18px) }
+  .direct h2, .direct-copy, .direct-terms, .direct details { max-width: 100% }
 }
 .guide {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);

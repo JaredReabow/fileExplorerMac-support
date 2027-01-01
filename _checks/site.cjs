@@ -198,12 +198,12 @@ async function site_fallbacks(browser) {
   await plain.close();
 }
 
-/** Check planned availability and each disclosure with the keyboard, including narrow screens. */
+/** Check the Direct guide and each disclosure with the keyboard, including narrow screens. */
 async function site_guide(page) {
   const guide = page.locator('#getting-started');
   assert.equal(await guide.getByRole('heading', { level: 2 }).isVisible(), true);
-  assert.match(await guide.locator('.kicker').textContent(), /In development/);
-  assert.match(await guide.innerText(), /both the Mac App Store and Direct editions.*Direct only/);
+  assert.match(await guide.locator('.kicker').textContent(), /macOS.*Direct edition/);
+  assert.match(await guide.innerText(), /Set up your shortcuts.*Mac App Store edition is coming later/);
   assert.equal(await guide.locator('a, button').count(), 0, 'Guide has no sales or download actions');
   const tips = guide.locator('details');
   const topics = [
@@ -250,8 +250,21 @@ async function site_test(engine, options) {
 
     await site_guide(page);
     const direct = page.locator('#direct');
-    assert.match(await direct.locator('.kicker').textContent(), /Direct.*In development/);
-    assert.equal(await direct.locator('a, button').count(), 0, 'Preview never sends customers to a closed sale');
+    assert.equal(await direct.locator('.kicker').textContent(), 'fileExplorerMac Direct');
+    assert.equal(await direct.locator('a').count(), 2);
+    assert.equal(await direct.getByRole('link', { name: 'Buy Direct', exact: true }).getAttribute('href'),
+      'https://licenses.reabow.co/fileexplorermac/');
+    assert.equal(await direct.getByRole('link', { name: 'Download Direct', exact: true }).getAttribute('href'),
+      'https://github.com/JaredReabow/fileExplorerMac-support/releases/download/direct-1.0.3-218/fileExplorerMac-Direct-1.0.3-218.dmg');
+    const directText = await direct.innerText();
+    for (const phrase of ['A$5/year', 'one Mac', 'automatic annual renewal',
+      'Stripe confirms the final currency and amount', 'Your licence is sent by email',
+      'macOS 26+', 'Intel and Apple silicon']) {
+      assert.ok(directText.includes(phrase), 'Missing Direct offer detail: ' + phrase);
+    }
+    assert.match(await page.locator('#apple-pricing').innerText(), /Coming to the Mac App Store/);
+    assert.equal(await page.locator('#pricing > section:first-child').getAttribute('id'), 'direct');
+    assert.equal(await page.getByRole('link', { name: 'Get Direct', exact: true }).getAttribute('href'), '#direct');
     assert.equal(await direct.locator('.key-art span').count(), 4);
     const about = direct.locator('summary');
     await about.focus();
@@ -260,15 +273,33 @@ async function site_test(engine, options) {
     assert.match(await direct.innerText(), /Open & Save assistant/);
     await page.keyboard.press('Enter');
     assert.ok(!await direct.locator('details').evaluate(el => el.open));
+    for (const [width, height, sideBySide] of [[390,844,false],[840,1024,false],[1440,960,true]]) {
+      await page.setViewportSize({ width, height });
+      const [copy, art] = await direct.locator(':scope > div').evaluateAll(elements => elements.map(element => {
+        const { left, right, top, bottom } = element.getBoundingClientRect();
+        return { left, right, top, bottom };
+      }));
+      if (sideBySide) assert.ok(art.left >= copy.right - 1, width + 'px Direct columns overlap');
+      else assert.ok(art.top >= copy.bottom - 1, width + 'px Direct art overlaps the copy');
+    }
     await site_assets(page);
     for (const id of ['screenshots','features','pricing','getting-started','support']) {
       await page.locator('nav a[href="#' + id + '"]').click();
       assert.equal(new URL(page.url()).hash, '#' + id);
       assert.ok(await page.locator('#' + id).evaluate(e => e.getBoundingClientRect().top >= document.querySelector('header').offsetHeight - 1));
     }
-    for (const summary of await page.locator('#support summary').all()) {
+    const support = page.locator('#support');
+    assert.equal(await support.locator('summary').filter({ hasText: /^How do I manage my Mac App Store subscription\?$/ }).count(), 1);
+    for (const summary of await support.locator('summary').all()) {
       await summary.click();
       assert.ok(await summary.evaluate(s => s.parentElement.open));
+    }
+    const supportText = await support.innerText();
+    for (const phrase of ['Open the downloaded disk image and move fileExplorerMac Direct to Applications',
+      'complete licence key', 'including the prefix and hyphens', 'Activate This Mac',
+      'Settings → Direct Licence → Deactivate This Mac', 'to free this Mac’s Direct licence',
+      'The Direct subscription continues', 'Apple subscriptions are managed separately in your Apple Account']) {
+      assert.ok(supportText.includes(phrase), 'Missing Direct support detail: ' + phrase);
     }
     console.log(engine.name(), 'layout, assets and support passed');
     await site_gallery(page);
@@ -279,16 +310,16 @@ async function site_test(engine, options) {
     await page.locator('footer a[href="privacy.html"]').click();
     await page.waitForURL(absolute('privacy.html'));
     for (const heading of ['Files and folders', 'Mac App Store subscriptions',
-      'Optional sharing on this Mac', 'Direct licence keys', 'Website and support', 'Contact']) {
+      'Optional sharing on this Mac', 'Direct purchases', 'Direct licence keys', 'Website and support', 'Contact']) {
       assert.equal(await page.getByRole('heading', { name: heading, exact: true }).isVisible(), true,
         'Missing privacy heading: ' + heading);
     }
     const privacyText = await page.locator('#main').innerText();
     for (const phrase of ['Restore Purchases', 'Stop Using Mac App Store Subscription',
-      'Deactivate This Mac', 'installation ID']) {
+      'Stripe Checkout', 'Deactivate This Mac', 'installation ID']) {
       assert.ok(privacyText.includes(phrase), 'Missing privacy disclosure: ' + phrase);
     }
-    for (const url of ['https://www.apple.com/legal/privacy/data/en/app-store/',
+    for (const url of ['https://www.apple.com/legal/privacy/data/en/app-store/', 'https://stripe.com/privacy',
       'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages']) {
       assert.equal(await page.locator('a[href="' + url + '"]').count(), 1, 'Missing or duplicate link: ' + url);
     }
