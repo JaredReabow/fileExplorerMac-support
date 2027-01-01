@@ -13,3 +13,4 @@
 - [ ] Replace the Direct preview with a verified download and purchase flow when licensing goes live.
 - [x] Prepare the Direct page with separate purchase and installer links, licence setup and Stripe privacy information on an unpublished branch.
 - [ ] Verify the enabled checkout, delivery and public installer against the signed draft before promoting the Direct page. Check Apple availability independently.
+- [x] Match the staged Direct 219 installer link and customer help to the updated app.

@@ -11,3 +11,7 @@
 
 - 1 January 2027 · Staged the Direct launch page separately from the Apple listing. The authenticated GitHub draft download for 1.0.3 (218) matched the notarised disk image. Publication still requires verified ordering and activation.
 - 1 January 2027 · Checked Direct pricing, installation, subscription help, privacy, layout, media, accessibility and keyboard controls in Chrome and WebKit. The staged links match the approved purchase path and draft installer. No checkout or download was initiated by the browser tests.
+
+## 1 January 2027 · Direct 219 candidate
+
+Updated the staged installer target and explained how to distinguish an unrecognised key, an occupied licence and a device hold. Added same-Mac recovery instructions and a reminder to keep support codes private. The public site stays on the current release until checkout and download are verified.

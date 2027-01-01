@@ -20,3 +20,7 @@
 ## Direct launch preview · 1 January 2027
 
 - Find the one-Mac annual offer, installer, activation steps and instructions for moving a licence. The privacy page explains how checkout and licence delivery work.
+
+## 1 January 2027 · Staged Direct 219
+
+- Find the next step for a licence message and see how to finish an interrupted activation.

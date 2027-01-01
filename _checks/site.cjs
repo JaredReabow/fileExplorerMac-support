@@ -255,7 +255,7 @@ async function site_test(engine, options) {
     assert.equal(await direct.getByRole('link', { name: 'Buy Direct', exact: true }).getAttribute('href'),
       'https://licenses.reabow.co/fileexplorermac/');
     assert.equal(await direct.getByRole('link', { name: 'Download Direct', exact: true }).getAttribute('href'),
-      'https://github.com/JaredReabow/fileExplorerMac-support/releases/download/direct-1.0.3-218/fileExplorerMac-Direct-1.0.3-218.dmg');
+      'https://github.com/JaredReabow/fileExplorerMac-support/releases/download/direct-1.0.3-219/fileExplorerMac-Direct-1.0.3-219.dmg');
     const directText = await direct.innerText();
     for (const phrase of ['A$5/year', 'one Mac', 'automatic annual renewal',
       'Stripe confirms the final currency and amount', 'Your licence is sent by email',
@@ -297,6 +297,8 @@ async function site_test(engine, options) {
     const supportText = await support.innerText();
     for (const phrase of ['Open the downloaded disk image and move fileExplorerMac Direct to Applications',
       'complete licence key', 'including the prefix and hyphens', 'Activate This Mac',
+      'Key not recognised', 'This licence is already in use', 'Activation on this Mac is on hold',
+      'Recover Activation', 'Finish Activation', 'support code out of public issues',
       'Settings → Direct Licence → Deactivate This Mac', 'to free this Mac’s Direct licence',
       'The Direct subscription continues', 'Apple subscriptions are managed separately in your Apple Account']) {
       assert.ok(supportText.includes(phrase), 'Missing Direct support detail: ' + phrase);
