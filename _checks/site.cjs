@@ -299,11 +299,13 @@ async function site_test(engine, options) {
     for (const phrase of ['Open the downloaded disk image and move fileExplorerMac Direct to Applications',
       'complete licence key', 'including the prefix and hyphens', 'Activate This Mac',
       'Key not recognised', 'This licence is already in use', 'Activation on this Mac is on hold',
-      'Recover Activation', 'Finish Activation', 'support code out of public issues',
+      'Get help with activation', 'contact support to ask how to share the support code privately',
+      'Finish Activation', 'Never post your licence key, activation ID or support code in public issues',
       'Settings → Direct Licence → Deactivate This Mac', 'to free this Mac’s Direct licence',
       'Deactivation does not cancel a Direct subscription', 'Apple subscriptions are managed separately in your Apple Account']) {
       assert.ok(supportText.includes(phrase), 'Missing Direct support detail: ' + phrase);
     }
+    assert.ok(!supportText.includes('Recover Activation'), 'Interrupted activation must direct users to support');
     console.log(engine.name(), 'layout, assets and support passed');
     await site_gallery(page);
     console.log(engine.name(), 'gallery passed');

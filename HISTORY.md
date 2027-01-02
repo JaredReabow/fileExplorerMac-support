@@ -19,3 +19,7 @@ Updated the staged installer target and explained how to distinguish an unrecogn
 ## 2 January 2027 · Direct download available
 
 Prepared the public Direct 219 download link after the installer was independently downloaded and its SHA-256 verified. Replaced the unavailable checkout link with licence availability text and marked the annual offer as planned. Support and privacy copy reflect that Direct sales have not opened.
+
+## 2 January 2027 · Activation help correction
+
+Updated interrupted activation guidance to direct customers to activation help and support for private sharing of the support code. Kept Finish Activation guidance for a saved licence.
