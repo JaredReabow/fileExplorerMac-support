@@ -24,3 +24,7 @@
 ## 1 January 2027 · Staged Direct 219
 
 - Find the next step for a licence message and see how to finish an interrupted activation.
+
+## 2 January 2027 · Direct download
+
+- Download Direct 1.0.3 (219). Direct licences are coming soon; the planned one-Mac annual offer is shown separately.

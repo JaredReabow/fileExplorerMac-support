@@ -15,3 +15,7 @@
 ## 1 January 2027 · Direct 219 candidate
 
 Updated the staged installer target and explained how to distinguish an unrecognised key, an occupied licence and a device hold. Added same-Mac recovery instructions and a reminder to keep support codes private. The public site stays on the current release until checkout and download are verified.
+
+## 2 January 2027 · Direct download available
+
+Prepared the public Direct 219 download link after the installer was independently downloaded and its SHA-256 verified. Replaced the unavailable checkout link with licence availability text and marked the annual offer as planned. Support and privacy copy reflect that Direct sales have not opened.

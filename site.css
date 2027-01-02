@@ -110,8 +110,8 @@ kbd { font: inherit; font-size: .82em; color: white; padding: .12em .42em; borde
 .direct h2 em { display: block }
 .direct-copy, .direct details p { line-height: 1.63; color: var(--soft); max-width: 53ch }
 .direct-copy { font-size: 1.075rem; margin: 19px 0 16px }
-.direct-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px }
-.direct-actions .outline { margin-top: 0 }
+.direct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 18px }
+.direct-status { color: var(--soft); font-weight: 600 }
 .direct-terms { max-width: 52ch; color: var(--soft); line-height: 1.6 }
 .direct-terms strong { color: var(--gold); font-weight: 650 }
 .direct-requirement { margin-top: 8px; color: var(--soft); font-size: .93rem; line-height: 1.55 }

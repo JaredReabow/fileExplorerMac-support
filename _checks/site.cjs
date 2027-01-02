@@ -251,14 +251,15 @@ async function site_test(engine, options) {
     await site_guide(page);
     const direct = page.locator('#direct');
     assert.equal(await direct.locator('.kicker').textContent(), 'fileExplorerMac Direct');
-    assert.equal(await direct.locator('a').count(), 2);
-    assert.equal(await direct.getByRole('link', { name: 'Buy Direct', exact: true }).getAttribute('href'),
-      'https://licenses.reabow.co/fileexplorermac/');
+    assert.equal(await direct.locator('a').count(), 1);
+    assert.equal(await direct.locator('.direct-status').textContent(), 'Licences coming soon');
+    assert.equal(await direct.locator('.direct-status').evaluate(el => el.matches('a, button, [role=button]') || el.tabIndex >= 0), false);
+    assert.equal(await page.locator('a[href*="licenses.reabow.co"]').count(), 0);
     assert.equal(await direct.getByRole('link', { name: 'Download Direct', exact: true }).getAttribute('href'),
       'https://github.com/JaredReabow/fileExplorerMac-support/releases/download/direct-1.0.3-219/fileExplorerMac-Direct-1.0.3-219.dmg');
     const directText = await direct.innerText();
-    for (const phrase of ['A$5/year', 'one Mac', 'automatic annual renewal',
-      'Stripe confirms the final currency and amount', 'Your licence is sent by email',
+    for (const phrase of ['not yet available to purchase', 'planned offer', 'A$5/year', 'one Mac', 'automatic annual renewal',
+      'confirmed at checkout when sales open',
       'macOS 26+', 'Intel and Apple silicon']) {
       assert.ok(directText.includes(phrase), 'Missing Direct offer detail: ' + phrase);
     }
@@ -300,7 +301,7 @@ async function site_test(engine, options) {
       'Key not recognised', 'This licence is already in use', 'Activation on this Mac is on hold',
       'Recover Activation', 'Finish Activation', 'support code out of public issues',
       'Settings → Direct Licence → Deactivate This Mac', 'to free this Mac’s Direct licence',
-      'The Direct subscription continues', 'Apple subscriptions are managed separately in your Apple Account']) {
+      'Deactivation does not cancel a Direct subscription', 'Apple subscriptions are managed separately in your Apple Account']) {
       assert.ok(supportText.includes(phrase), 'Missing Direct support detail: ' + phrase);
     }
     console.log(engine.name(), 'layout, assets and support passed');

@@ -12,5 +12,6 @@
 - [x] Show how the Direct edition fits into macOS and identify its availability separately from the Store edition.
 - [ ] Replace the Direct preview with a verified download and purchase flow when licensing goes live.
 - [x] Prepare the Direct page with separate purchase and installer links, licence setup and Stripe privacy information on an unpublished branch.
-- [ ] Verify the enabled checkout, delivery and public installer against the signed draft before promoting the Direct page. Check Apple availability independently.
+- [ ] Verify the enabled checkout and licence delivery before opening Direct sales. Check Apple availability independently.
+- [x] Verify the public Direct 219 installer download against the signed disk image.
 - [x] Match the staged Direct 219 installer link and customer help to the updated app.
