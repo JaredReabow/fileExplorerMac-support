@@ -15,3 +15,6 @@
 - [ ] Verify the enabled checkout and licence delivery before opening Direct sales. Check Apple availability independently.
 - [x] Verify the public Direct 219 installer download against the signed disk image.
 - [x] Match the staged Direct 219 installer link and customer help to the updated app.
+- [x] Prepare the Direct 220 installer link and matching browser check for the staged `direct-1.0.3-220` release asset.
+- [x] Verify the complete public Direct 220 installer download against the notarised release.
+- [ ] Verify the deployed site links to the public Direct 220 installer.

@@ -32,3 +32,7 @@
 ## 2 January 2027 · Activation help
 
 - Find the support path for an interrupted Direct activation and how to keep your licence details private.
+
+## 2 January 2027 · Direct 220 link
+
+- Prepare the Direct download link for 1.0.3 (220). Licences are still coming soon and sales remain closed.

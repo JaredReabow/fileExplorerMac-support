@@ -23,3 +23,7 @@ Prepared the public Direct 219 download link after the installer was independent
 ## 2 January 2027 · Activation help correction
 
 Updated interrupted activation guidance to direct customers to activation help and support for private sharing of the support code. Kept Finish Activation guidance for a saved licence.
+
+## 2 January 2027 · Direct 220 download link prepared
+
+Pointed the Direct installer link and browser check at the public 1.0.3 (220) disk image under the `direct-1.0.3-220` release tag. The full public download matched SHA-256 `2644ce91a10dd08f75cb39862809803beaa42d2011862b8e4ee1201c666933b0`. Kept the annual offer marked planned with licences coming soon and sales closed.

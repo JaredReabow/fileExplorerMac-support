@@ -256,7 +256,7 @@ async function site_test(engine, options) {
     assert.equal(await direct.locator('.direct-status').evaluate(el => el.matches('a, button, [role=button]') || el.tabIndex >= 0), false);
     assert.equal(await page.locator('a[href*="licenses.reabow.co"]').count(), 0);
     assert.equal(await direct.getByRole('link', { name: 'Download Direct', exact: true }).getAttribute('href'),
-      'https://github.com/JaredReabow/fileExplorerMac-support/releases/download/direct-1.0.3-219/fileExplorerMac-Direct-1.0.3-219.dmg');
+      'https://github.com/JaredReabow/fileExplorerMac-support/releases/download/direct-1.0.3-220/fileExplorerMac-Direct-1.0.3-220.dmg');
     const directText = await direct.innerText();
     for (const phrase of ['not yet available to purchase', 'planned offer', 'A$5/year', 'one Mac', 'automatic annual renewal',
       'confirmed at checkout when sales open',
